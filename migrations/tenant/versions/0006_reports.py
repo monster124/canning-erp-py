@@ -13,8 +13,14 @@ _DIR = Path(__file__).parent
 
 
 def upgrade() -> None:
-    op.execute((_DIR / "0006_reports.up.sql").read_text(encoding="utf-8"))
+    # exec_driver_sql: raw SQL без разбора :bind-параметров
+    # (в SQL есть JSON вида "required":false и литеральные %)
+    op.get_bind().exec_driver_sql(
+        (_DIR / "0006_reports.up.sql").read_text(encoding="utf-8")
+    )
 
 
 def downgrade() -> None:
-    op.execute((_DIR / "0006_reports.down.sql").read_text(encoding="utf-8"))
+    op.get_bind().exec_driver_sql(
+        (_DIR / "0006_reports.down.sql").read_text(encoding="utf-8")
+    )
