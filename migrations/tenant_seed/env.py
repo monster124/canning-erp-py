@@ -9,6 +9,12 @@ VERSION_TABLE = "tenant_seed_alembic_version"
 dsn = os.environ.get("ALEMBIC_DSN")
 if not dsn:
     raise SystemExit("ALEMBIC_DSN env var is required")
+# Force psycopg2: with empty params it sends SQL as-is (literal % allowed),
+# parity with Go lib/pq. psycopg3 parses % even without params and breaks
+# on comments like -- "°C", "g", "%", "kPa".
+dsn = dsn.replace("postgresql+asyncpg://", "postgresql+psycopg2://")
+dsn = dsn.replace("postgresql://", "postgresql+psycopg2://")
+dsn = dsn.replace("postgres://", "postgresql+psycopg2://")
 config.set_main_option("sqlalchemy.url", dsn.replace("+asyncpg", "+psycopg2"))
 
 
