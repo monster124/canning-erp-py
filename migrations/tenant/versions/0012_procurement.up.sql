@@ -110,7 +110,7 @@ CREATE TRIGGER trg_po_rollback_on_receipt_cancel
 CREATE TABLE product_costs (
     product_id  UUID NOT NULL REFERENCES products(id),
     lot_id      UUID REFERENCES stock_lots(id),
-    movement_id UUID REFERENCES stock_movements(id),
+    movement_id BIGINT REFERENCES stock_movements(id),
     qty         NUMERIC(14,3) NOT NULL,
     unit_cost   NUMERIC(14,4) NOT NULL,
     -- WAC-аккумуляторы:
