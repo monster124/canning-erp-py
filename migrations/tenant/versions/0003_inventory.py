@@ -23,7 +23,16 @@ def _run(fname: str) -> None:
         if ln.strip() and not ln.lstrip().startswith("--")
     ).strip()
     if body:
-        op.get_bind().exec_driver_sql(sql)
+        # Raw DBAPI cursor, vars=None: psycopg2 sends SQL as-is —
+        # no % placeholder parsing, multi-statement OK. Exact parity
+        # with Go lib/pq Exec(). exec_driver_sql() injects an empty
+        # params dict, which forces psycopg2 to parse % and fail on
+        # bare % (e.g. the comment -- "°C", "g", "%", "kPa" in 0004).
+        cur = op.get_bind().connection.cursor()
+        try:
+            cur.execute(sql)
+        finally:
+            cur.close()
 
 
 def upgrade() -> None:
