@@ -198,6 +198,9 @@ CREATE TRIGGER trg_wac_on_movement
 -- ════════════════════════════════════════════════════════════════
 -- 6. v_stock_valuation: текущая оценка запасов по WAC
 -- ════════════════════════════════════════════════════════════════
+-- PORT-FIX: PG forbids CREATE OR REPLACE VIEW that drops columns
+-- (Go chain relies on replace semantics PG rejects on fresh DB)
+DROP VIEW IF EXISTS v_stock_valuation;
 CREATE OR REPLACE VIEW v_stock_valuation AS
 SELECT
     pc.product_id,
@@ -228,6 +231,9 @@ WHERE pc.movement_id = (
 --    JOIN product_costs (последний WAC по продукту) вместо
 --    подзапроса "последнего прихода" в каждой строке.
 -- ════════════════════════════════════════════════════════════════
+-- PORT-FIX: PG forbids CREATE OR REPLACE VIEW that drops columns
+-- (Go chain relies on replace semantics PG rejects on fresh DB)
+DROP VIEW IF EXISTS v_fefo_expiry_triage;
 CREATE OR REPLACE VIEW v_fefo_expiry_triage AS
 SELECT
     sl.id                AS lot_id,
