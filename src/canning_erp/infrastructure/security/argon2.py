@@ -39,4 +39,3 @@ class Argon2Hasher(PasswordHasher):
             return self._ph.check_needs_rehash(encoded)
         except InvalidHashError:
             return True
-

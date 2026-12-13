@@ -123,8 +123,7 @@ def distribute_fefo(
                         lot_id=lot.id,
                         lot_number=lot.lot_number,
                         message=(
-                            f"lot {lot.lot_number} expired on "
-                            f"{lot.expiry_date:%Y-%m-%d}, skipped"
+                            f"lot {lot.lot_number} expired on {lot.expiry_date:%Y-%m-%d}, skipped"
                         ),
                         expiry_date=lot.expiry_date,
                     )

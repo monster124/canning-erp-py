@@ -68,9 +68,7 @@ class Converter:
         src = self._get(source)
         dst = self._get(target)
         if src.category_id != dst.category_id:
-            raise IncompatibleCategories(
-                "cannot convert between units of different categories"
-            )
+            raise IncompatibleCategories("cannot convert between units of different categories")
         return round_qty(qty * src.factor / dst.factor)
 
     def must_convert(self, qty: float, source: UUID, target: UUID) -> float:

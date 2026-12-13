@@ -42,9 +42,7 @@ class InventoryRepository(ABC):
     ) -> None: ...
 
     @abstractmethod
-    async def confirm_receipt(
-        self, session: Session, doc_id: UUID, confirmed_by: str
-    ) -> None: ...
+    async def confirm_receipt(self, session: Session, doc_id: UUID, confirmed_by: str) -> None: ...
 
     # --- Lots ---
     @abstractmethod
@@ -100,9 +98,7 @@ class InventoryRepository(ABC):
     ) -> None: ...
 
     @abstractmethod
-    async def confirm_transfer(
-        self, session: Session, doc_id: UUID, confirmed_by: str
-    ) -> None: ...
+    async def confirm_transfer(self, session: Session, doc_id: UUID, confirmed_by: str) -> None: ...
 
     # --- Count ---
     @abstractmethod

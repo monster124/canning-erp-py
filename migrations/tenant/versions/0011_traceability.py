@@ -19,8 +19,7 @@ def _run(fname: str) -> None:
     # "can't execute an empty query" on those; Go migrator treated them
     # as no-op, so we keep parity by skipping.
     body = "\n".join(
-        ln for ln in sql.splitlines()
-        if ln.strip() and not ln.lstrip().startswith("--")
+        ln for ln in sql.splitlines() if ln.strip() and not ln.lstrip().startswith("--")
     ).strip()
     if body:
         # Raw DBAPI cursor, vars=None: psycopg2 sends SQL as-is —
