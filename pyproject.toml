@@ -36,6 +36,7 @@ dev = [
     "httpx>=0.28",
     "ruff>=0.8",
     "mypy>=1.13",
+    "testcontainers[postgres]>=4",
 ]
 
 [build-system]
@@ -49,6 +50,7 @@ packages = ["src/canning_erp"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+markers = ["integration: requires Docker (testcontainers)"]
 
 [tool.ruff]
 line-length = 100
@@ -80,3 +82,4 @@ module = [
     "jwt.*",
 ]
 ignore_missing_imports = true
+
